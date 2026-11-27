@@ -27,6 +27,8 @@ ESCADA = {
     "2a": ["d3_huber", "cru_curto", "cru_longo"],
     # vencedora do 2a (cru curto) com menos variáveis: a mais simples vem primeiro
     "2b": ["poucas", "cru_curto"],
+    # vencedora do 2b sem grafo; no empate fica a do degrau anterior (com grafo)
+    "3": ["poucas", "poucas_sem_grafo"],
 }
 ROTULOS = {
     "persistencia": "Persistência (sem treino)",
@@ -36,6 +38,7 @@ ROTULOS = {
     "cru_curto": "Cru curto (10 variáveis, W = 4)",
     "cru_longo": "Cru longo (10 variáveis, W = 16)",
     "poucas": "Poucas (taxa e clima, W = 4)",
+    "poucas_sem_grafo": "Poucas sem grafo (L~ = I)",
 }
 METRICAS = ["mae", "rmse", "mae_surto", "mae_calmaria", "vies_surto", "vies_calmaria"]
 HORIZONTES = [f"mae_h{h}" for h in range(1, dados.H + 1)]
@@ -67,7 +70,8 @@ def decidir(tabela: pd.DataFrame, ordem: list[str]) -> tuple[str, str]:
         if diferenca < tolerancia:
             return candidato, (
                 f"empate: {candidato} fica {diferenca:.4f} acima de {melhor}, menos que o maior "
-                f"desvio ({tolerancia:.4f}); fica a opção mais simples, {candidato}"
+                f"desvio ({tolerancia:.4f}); fica {candidato}, que vem antes na ordem da escada "
+                "(a mais simples ou a do degrau anterior)"
             )
     raise AssertionError("inalcançável: o melhor está sempre em `ordem`")
 

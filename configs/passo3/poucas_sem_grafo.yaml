@@ -1,0 +1,20 @@
+# Passo 3: o grafo ajuda? A vencedora do 2b (taxa e clima, W = 4, Huber) sem grafo.
+# L~ = I: todos os polinômios de Chebyshev viram I, e cada município só vê a si mesmo.
+# Só muda a linha "grafo".
+# Rode com:  python -m dengue.experimento configs/passo3/poucas_sem_grafo.yaml
+id: poucas_sem_grafo
+passo: "3"
+entradas: poucas   # d3 | cru | poucas
+w: 4
+cabeca: ultima     # ultima | todas
+grafo: identidade  # geo | identidade
+perda: huber       # mse | huber | tweedie (vencedora do passo 1)
+huber_delta: 1.0
+lr: 0.01
+weight_decay: 0.01
+frac_warmup: 0.05
+passos: 920
+lote: 32
+clip: 5.0
+log_cada: 20
+seeds: [0, 1, 2]
