@@ -98,3 +98,25 @@ def sinais_treino(i: str, seed: int = 0, dir_logs: str | Path = DIR_LOGS):
     fig.suptitle(f"{_rotulo(i)}, seed {seed}")
     fig.tight_layout()
     return fig
+
+
+def serie_alerta(series: pd.DataFrame, limiar: float, modelos: list[str], h: int = 4):
+    """Média estadual real e prevista h semanas antes, com o limiar de surto.
+
+    `series` vem de `alerta.series_medias`. A faixa vermelha marca as semanas de surto reais.
+    """
+    s = series[series["h"] == h].sort_values("data_alvo")
+    fig, ax = plt.subplots(figsize=(12, 3.8))
+    surto = s["real"] > limiar
+    ax.fill_between(s["data_alvo"], 0, 1, where=surto, color="tab:red", alpha=0.1,
+                    transform=ax.get_xaxis_transform(), label="semanas de surto")  # fmt: skip
+    ax.plot(s["data_alvo"], s["real"], color="k", lw=2, label="real")
+    ax.plot(s["data_alvo"], s["persistencia"], color=COR_PERSISTENCIA, ls="--", lw=1.2,
+            label=_rotulo("persistencia"))  # fmt: skip
+    for k, m in enumerate(modelos, start=1):
+        ax.plot(s["data_alvo"], s[m], color=f"C{k}", lw=1.4, label=_rotulo(m))
+    ax.axhline(limiar, color="tab:red", ls=":", lw=1, label=f"limiar de surto ({limiar:.2f})")
+    ax.set(ylabel="taxa média estadual", title=f"Previsão feita {h} semanas antes")
+    ax.legend(ncol=3, fontsize=8)
+    fig.tight_layout()
+    return fig
