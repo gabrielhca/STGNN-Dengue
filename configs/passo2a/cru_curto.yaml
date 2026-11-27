@@ -1,0 +1,21 @@
+# Passo 2a: como dar o passado ao modelo? "Cru curto" (o controle).
+# As 10 variáveis do CSV, sem nenhuma coluna criada, com a janela de 4 semanas do D3.
+# Só vê o passado recente: mede o que se perde sem o clima defasado.
+# A perda é a vencedora do passo 1.
+# Rode com:  python -m dengue.experimento configs/passo2a/cru_curto.yaml
+id: cru_curto
+passo: "2a"
+entradas: cru      # d3 | cru | poucas
+w: 4
+cabeca: ultima     # ultima | todas
+grafo: geo         # geo | identidade
+perda: huber       # mse | huber | tweedie (vencedora do passo 1)
+huber_delta: 1.0
+lr: 0.01
+weight_decay: 0.01
+frac_warmup: 0.05
+passos: 920
+lote: 32
+clip: 5.0
+log_cada: 20
+seeds: [0, 1, 2]

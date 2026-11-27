@@ -1,0 +1,23 @@
+# Passo 2a: como dar o passado ao modelo? "Cru longo".
+# As 10 variáveis do CSV, sem nenhuma coluna criada (nada de clima defasado à mão),
+# com janela de 16 semanas para a rede aprender o atraso sozinha.
+# Única mudança de arquitetura: a cabeça lê as 16 semanas (Linear(32·16, 4)), porque o
+# campo receptivo dos 2 blocos é de 9 semanas e as primeiras não chegariam à previsão.
+# A perda é a vencedora do passo 1.
+# Rode com:  python -m dengue.experimento configs/passo2a/cru_longo.yaml
+id: cru_longo
+passo: "2a"
+entradas: cru      # d3 | cru | poucas
+w: 16
+cabeca: todas      # ultima | todas
+grafo: geo         # geo | identidade
+perda: huber       # mse | huber | tweedie (vencedora do passo 1)
+huber_delta: 1.0
+lr: 0.01
+weight_decay: 0.01
+frac_warmup: 0.05
+passos: 920
+lote: 32
+clip: 5.0
+log_cada: 20
+seeds: [0, 1, 2]
