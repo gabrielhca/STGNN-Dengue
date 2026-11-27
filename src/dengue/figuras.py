@@ -46,7 +46,7 @@ def barras(tabela: pd.DataFrame, metricas: dict[str, str], titulo: str = ""):
     return fig
 
 
-def por_horizonte(tabela: pd.DataFrame, titulo: str = ""):
+def por_horizonte(tabela: pd.DataFrame, titulo: str = "", rotulo_y: str = "MAE na validação"):
     """MAE por horizonte (h = 1 a 4), uma linha por config, com a faixa de ± desvio."""
     hs = np.arange(1, dados.H + 1)
     fig, ax = plt.subplots(figsize=(6.5, 3.6))
@@ -58,7 +58,7 @@ def por_horizonte(tabela: pd.DataFrame, titulo: str = ""):
         ax.plot(hs, media, estilo, marker="o", color=cor, label=_rotulo(i))
         if not np.isnan(desvio).all():
             ax.fill_between(hs, media - desvio, media + desvio, color=cor, alpha=0.15)
-    ax.set(xticks=hs, xlabel="semanas à frente (h)", ylabel="MAE na validação", title=titulo)
+    ax.set(xticks=hs, xlabel="semanas à frente (h)", ylabel=rotulo_y, title=titulo)
     ax.legend(fontsize=8)
     fig.tight_layout()
     return fig
