@@ -1,0 +1,19 @@
+# Passo 1: qual perda? O D3 com Huber (δ = 1 em log1p). Só muda a linha "perda".
+# Fora a perda, igual ao D3 do passo 0 (configs/passo0/d3.yaml).
+# Rode com:  python -m dengue.experimento configs/passo1/d3_huber.yaml
+id: d3_huber
+passo: "1"
+entradas: d3       # d3 | cru | poucas
+w: 4
+cabeca: ultima     # ultima | todas
+grafo: geo         # geo | identidade
+perda: huber       # mse | huber | tweedie
+huber_delta: 1.0
+lr: 0.01
+weight_decay: 0.01
+frac_warmup: 0.05
+passos: 920
+lote: 32
+clip: 5.0
+log_cada: 20
+seeds: [0, 1, 2]

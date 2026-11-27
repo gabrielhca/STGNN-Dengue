@@ -1,0 +1,19 @@
+# Passo 0: de onde partimos? O Desafio 3 como foi.
+# 12 canais (taxa em log1p, clima, emissões, socioeconômicas e clima defasado à mão),
+# W = 4, cabeça na última semana, MSE em log1p, AdamW η = 0,01 com warmup + cosseno.
+# Rode com:  python -m dengue.experimento configs/passo0/d3.yaml
+id: d3
+passo: "0"
+entradas: d3       # d3 | cru | poucas
+w: 4
+cabeca: ultima     # ultima | todas
+grafo: geo         # geo | identidade
+perda: mse         # mse | huber | tweedie
+lr: 0.01
+weight_decay: 0.01
+frac_warmup: 0.05
+passos: 920
+lote: 32
+clip: 5.0
+log_cada: 20
+seeds: [0, 1, 2]
