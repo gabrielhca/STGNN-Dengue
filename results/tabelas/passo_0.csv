@@ -1,0 +1,3 @@
+id,mae_media,rmse_media,mae_surto_media,mae_calmaria_media,vies_surto_media,vies_calmaria_media,mae_h1_media,mae_h2_media,mae_h3_media,mae_h4_media,mae_desvio,rmse_desvio,mae_surto_desvio,mae_calmaria_desvio,vies_surto_desvio,vies_calmaria_desvio,mae_h1_desvio,mae_h2_desvio,mae_h3_desvio,mae_h4_desvio,n_seeds
+persistencia,0.67842,3.02532,2.30792,0.32924,-0.03265,0.05427,0.39118,0.63289,0.78497,0.90463,,,,,,,,,,,
+d3,0.53251,4.04556,1.8293,0.25463,-0.57086,-0.0302,0.36657,0.47767,0.59115,0.69464,0.01685,1.94222,0.10502,0.003,0.12826,0.00422,0.00666,0.00769,0.02354,0.0318,3.0
