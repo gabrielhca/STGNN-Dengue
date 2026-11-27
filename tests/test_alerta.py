@@ -30,4 +30,5 @@ def test_episodios_e_inicio():
     assert list(eps["semanas"]) == [1, 2, 1]
     assert list(eps["ja_comecou"]) == [True, False, False]
     inicios = alerta.inicio_alertado(serie, eps, limiar=1.0)
-    assert list(inicios["h1"]) == [0.0, 1.0, 0.0]
+    # o primeiro episódio já estava em curso: o início dele não é avaliado
+    assert list(inicios["h1"]) == [1.0, 0.0]
