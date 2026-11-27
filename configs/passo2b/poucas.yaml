@@ -1,0 +1,21 @@
+# Passo 2b: quais variáveis bastam? O cru curto (vencedor do 2a) com poucas variáveis.
+# Só a taxa e o clima (temperatura máxima, chuva e umidade mínima), sem as emissões e as
+# socioeconômicas, que são interpoladas e quase não se correlacionam com a taxa.
+# O resto é igual ao cru curto: W = 4, cabeça na última semana e perda Huber.
+# Rode com:  python -m dengue.experimento configs/passo2b/poucas.yaml
+id: poucas
+passo: "2b"
+entradas: poucas   # d3 | cru | poucas
+w: 4
+cabeca: ultima     # ultima | todas
+grafo: geo         # geo | identidade
+perda: huber       # mse | huber | tweedie (vencedora do passo 1)
+huber_delta: 1.0
+lr: 0.01
+weight_decay: 0.01
+frac_warmup: 0.05
+passos: 920
+lote: 32
+clip: 5.0
+log_cada: 20
+seeds: [0, 1, 2]
