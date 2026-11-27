@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.ticker import MaxNLocator
 
 from dengue import dados, escada
 
@@ -36,6 +37,7 @@ def barras(tabela: pd.DataFrame, metricas: dict[str, str], titulo: str = ""):
         )
         if tabela[f"{m}_media"].min() < 0:
             ax.axvline(0, color="k", lw=0.8)
+        ax.xaxis.set_major_locator(MaxNLocator(4))  # poucos números: não se sobrepõem
         ax.set_title(nome, fontsize=10)
     eixos[0].invert_yaxis()
     if titulo:
@@ -73,9 +75,10 @@ def curvas_validacao(ids: list[str], dir_logs: str | Path = DIR_LOGS, seeds=(0, 
     for k, (ax, i) in enumerate(zip(eixos, ids, strict=True)):
         for s in seeds:
             v = pd.read_csv(Path(dir_logs) / f"{i}_s{s}_val.csv")
-            ax.plot(v["epoca"], v["perda_val"], color=f"C{k}", alpha=0.4 + 0.2 * s, lw=1)
+            cor = f"C{k + 1}"  # mesma cor das barras (C0 é a persistência)
+            ax.plot(v["epoca"], v["perda_val"], color=cor, alpha=0.4 + 0.2 * s, lw=1)
             melhor = v["perda_val"].idxmin()
-            ax.plot(v.loc[melhor, "epoca"], v.loc[melhor, "perda_val"], "o", color=f"C{k}", ms=4)
+            ax.plot(v.loc[melhor, "epoca"], v.loc[melhor, "perda_val"], "o", color=cor, ms=4)
         ax.set(title=_rotulo(i), xlabel="época", ylabel="perda na validação")
         ax.title.set_fontsize(10)
     fig.tight_layout()
