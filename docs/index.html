@@ -80,6 +80,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poucas);outline
 .ficha p{margin:0}
 .kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-variant-numeric:tabular-nums;font-size:14px}
 .kvt{margin:14px 0 6px;font:700 13px var(--f-text);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kvn{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600;text-align:right}
 .decisao{border-left:3px solid var(--ink);padding-left:10px;font-size:14px}
 .good{color:var(--hit)}.bad{color:var(--surto)}
@@ -401,12 +402,11 @@ function ficha(){
     </dl>
     ${ar?`<p class="kvt">Treino</p><dl class="kv">
       ${linha("otimizador","AdamW")}
-      ${linha("taxa de aprendizado",dc(ar.lr))}
-      ${linha("agenda",`warmup (${Math.round(ar.warmup*100)}%) + cosseno`)}
-      ${linha("passos",nf(ar.passos))}
-      ${linha("lote",ar.lote+" janelas")}
-      ${linha("seeds","0, 1 e 2")}
-    </dl>`:""}
+      ${linha("LR",dc(ar.lr))}
+      ${linha("agenda","warmup + cosseno")}
+    </dl>
+    <p class="kvn">${(()=>{const n=ar.janelas.treino,pe=Math.ceil(n/ar.lote);
+      return `O treino tem ${nf(n)} janelas, em lotes de ${ar.lote}: cerca de ${pe} passos por época [${nf(n)} ÷ ${ar.lote}]. Com ${nf(ar.passos)} passos, são cerca de ${Math.round(ar.passos/pe)} épocas [${nf(ar.passos)} ÷ ${pe}].`})()}</p>`:""}
     <p class="decisao">${alt?altDecisao(model):d.decisao}</p>`;
 }
 function altTexto(a){return{d3_tweedie:"Mesmo D3, com perda Tweedie (p = 1,5), pensada para contagens com muitos zeros.",
@@ -576,7 +576,7 @@ function arq(){
       ${fato("grafo",a.grafo==="identidade"?"sem grafo (identidade)":"5 vizinhos mais próximos")}${fato("perda",perdaCurta(a))}${fato("parâmetros",nf(a.total))}</div>`;
   aE=etapas(a);
   const [B,W,N,F]=a.entrada;
-  $("aresumo").innerHTML=`Cada passo de treino usa um lote de ${B} janelas sorteadas: [janelas, semanas, municípios, variáveis] = [${B}, ${W}, ${N}, ${F}]. Cada caixa acima mostra uma janela, como [semanas, municípios, canais].`;
+  $("aresumo").innerHTML=`Cada passo de treino usa um lote de ${B} janelas sorteadas: [janelas, semanas, municípios, variáveis] = [${B}, ${W}, ${N}, ${F}]. Cada caixa acima mostra uma janela, como [semanas, municípios, canais]. A rede tem 32 canais por camada, ou seja, aprende no treino 32 filtros que combinam as variáveis em padrões próprios.`;
   let h="",g=0;
   aE.forEach((e,i)=>{
     if(g&&e.g!==g){h+="</div>";g=0}
