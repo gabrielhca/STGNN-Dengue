@@ -79,6 +79,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poucas);outline
 .ficha h2{display:flex;align-items:center;gap:8px}.ficha h2 i{width:14px;height:14px;border-radius:50%;flex:none}
 .ficha p{margin:0}
 .kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-variant-numeric:tabular-nums;font-size:14px}
+.kvt{margin:14px 0 6px;font:700 13px var(--f-text);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600;text-align:right}
 .decisao{border-left:3px solid var(--ink);padding-left:10px;font-size:14px}
 .good{color:var(--hit)}.bad{color:var(--surto)}
@@ -397,9 +398,15 @@ function ficha(){
       ${linha("MAE de 4 semanas",f3(m.mae_h4))}
       ${al?linha("surtos avisados",Math.round(al.sens*100)+"%"):""}
       ${al?linha("alertas corretos",Math.round(al.prec*100)+"%"):""}
-      ${ar?linha("otimizador",`AdamW, η = ${String(ar.lr).replace(".",",")}`):""}
-      ${ar?linha("agenda","warmup + cosseno"):""}
     </dl>
+    ${ar?`<p class="kvt">Treino</p><dl class="kv">
+      ${linha("otimizador","AdamW")}
+      ${linha("taxa de aprendizado",dc(ar.lr))}
+      ${linha("agenda",`warmup (${Math.round(ar.warmup*100)}%) + cosseno`)}
+      ${linha("passos",nf(ar.passos))}
+      ${linha("lote",ar.lote+" janelas")}
+      ${linha("seeds","0, 1 e 2")}
+    </dl>`:""}
     <p class="decisao">${alt?altDecisao(model):d.decisao}</p>`;
 }
 function altTexto(a){return{d3_tweedie:"Mesmo D3, com perda Tweedie (p = 1,5), pensada para contagens com muitos zeros.",
