@@ -1,6 +1,6 @@
 # STGCN-Dengue: do Desafio 3 às melhorias
 
-**[Página interativa dos experimentos](https://gabrielhca.github.io/STGNN-Dengue-v2/)**: a escada de degraus, previsto × real na validação e no teste e a arquitetura de cada modelo. O arquivo está em [`docs/index.html`](docs/index.html).
+**[Página interativa dos experimentos](https://gabrielhca.github.io/STGNN-Dengue/)**: a escada de degraus, previsto × real na validação e no teste e a arquitetura de cada modelo. O arquivo está em [`docs/index.html`](docs/index.html).
 
 Previsão semanal da taxa de internações por dengue nos 79 municípios do Rio de Janeiro (1999 a 2021), 4 semanas à frente, com um STGCN (rede neural em grafo espaço-temporal).
 
